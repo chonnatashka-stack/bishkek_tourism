@@ -1,98 +1,707 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Открой Кыргызстан — туристический гид по природе, достопримечательностям и проверенным туристическим компаниям.">
+
+  <meta
+    name="description"
+    content="Открой Кыргызстан — туристический гид по природе, достопримечательностям и туристическим компаниям."
+  >
+
   <title>Открой Кыргызстан — туристический гид</title>
+
   <link rel="stylesheet" href="./styles.css">
 </head>
+
 <body>
-<header class="header">
-  <a class="brand" href="#"><span class="brand-mark">⌁</span><span>Открой Кыргызстан<small>ТВОЯ СТРАНА ПРИКЛЮЧЕНИЙ</small></span></a>
-  <nav><a href="#categories">Направления</a><a href="#places">Места</a><a href="#partners">Партнёры</a><a href="#about">О проекте</a></nav>
-  <a class="btn btn-green" href="#places">Исследовать ↗</a>
-</header>
 
-<main>
-  <section class="hero">
-    <div class="hero-overlay"></div>
-    <div class="hero-content wrap">
-      <span class="eyebrow">ПУТЕШЕСТВУЙ ПО-КЫРГЫЗСКИ</span>
-      <h1>Открой<br><em>Кыргызстан</em></h1>
-      <p>Горы, озёра, удивительные места и люди, которые помогут сделать путешествие незабываемым.</p>
-      <a class="btn btn-lime" href="#categories">Выбрать направление <span>→</span></a>
-    </div>
-    <div class="hero-caption">НЕБО БЛИЖЕ, ЧЕМ КАЖЕТСЯ · KYRGYZSTAN</div>
-  </section>
+  <!-- ================= ШАПКА САЙТА ================= -->
 
-  <section class="search-wrap wrap">
-    <div class="search-box">
-      <label><span>ЧТО ИЩЕМ?</span><input id="search" placeholder="Название места, курорта или услуги"></label>
-      <label><span>КАТЕГОРИЯ</span><select id="filterCategory"><option value="">Все категории</option></select></label>
-      <label><span>РЕГИОН</span><select id="filterRegion"><option value="">Весь Кыргызстан</option></select></label>
-      <button class="btn btn-green" id="searchButton">Найти →</button>
-    </div>
-  </section>
+  <header class="header">
 
-  <section class="section wrap" id="categories">
-    <div class="section-title"><div><span class="eyebrow green">ВЫБЕРИ СВОЁ ПРИКЛЮЧЕНИЕ</span><h2>Куда отправимся?</h2></div><p>От горнолыжных склонов до древних каньонов — собрали идеи для путешествий по всей стране.</p></div>
-    <div class="category-grid" id="categoryGrid"></div>
-  </section>
+    <a class="brand" href="#">
+      <span class="brand-mark">⌁</span>
 
-  <section class="section section-soft" id="places">
-    <div class="wrap">
-      <div class="section-title"><div><span class="eyebrow green">ИССЛЕДУЙ СТРАНУ</span><h2>Интересные места<br>и проверенные партнёры</h2></div><p>Природные достопримечательности, места для отдыха и компании, с которыми можно связаться напрямую.</p></div>
-      <div class="filters-row">
-        <div class="chips" id="quickFilters">
-          <button class="chip active" data-kind="">Все</button>
-          <button class="chip" data-kind="place">Достопримечательности</button>
-          <button class="chip" data-kind="business">Компании и услуги</button>
-          <button class="chip" data-kind="premium">Рекомендуем</button>
-        </div>
-        <span id="resultCount" class="muted"></span>
+      <span>
+        Открой Кыргызстан
+        <small data-ru="ТВОЯ СТРАНА ПРИКЛЮЧЕНИЙ"
+               data-en="YOUR COUNTRY OF ADVENTURE">
+          ТВОЯ СТРАНА ПРИКЛЮЧЕНИЙ
+        </small>
+      </span>
+    </a>
+
+    <nav>
+      <a href="#categories"
+         data-ru="Направления"
+         data-en="Destinations">Направления</a>
+
+      <a href="#places"
+         data-ru="Места"
+         data-en="Places">Места</a>
+
+      <a href="#partners"
+         data-ru="Партнёры"
+         data-en="Partners">Партнёры</a>
+
+      <a href="#about"
+         data-ru="О проекте"
+         data-en="About">О проекте</a>
+    </nav>
+
+    <div class="header-actions">
+
+      <!-- Переключение языка -->
+      <div class="language-switch">
+        <button type="button" id="langRu" class="active">RU</button>
+        <button type="button" id="langEn">EN</button>
       </div>
-      <div class="cards" id="cards"></div>
-      <div class="empty hidden" id="empty">Ничего не найдено. Попробуй изменить фильтры.</div>
+
+      <a class="btn btn-green"
+         href="#places"
+         data-ru="Исследовать ↗"
+         data-en="Explore ↗">
+        Исследовать ↗
+      </a>
+
     </div>
-  </section>
 
-  <section class="section map-section">
-    <div class="wrap map-layout"><div><span class="eyebrow green">ПЛАНИРУЙ ПУТЕШЕСТВИЕ</span><h2>Кыргызстан<br>на карте</h2><p>Посмотри, где находятся интересные места страны, и составь собственный маршрут.</p><a class="text-link" href="https://www.openstreetmap.org/#map=7/41.2/74.7" target="_blank" rel="noopener">Открыть большую карту ↗</a></div><iframe title="Карта Кыргызстана" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=69.2%2C39.2%2C80.3%2C43.3&layer=mapnik&marker=41.2%2C74.7"></iframe></div>
-  </section>
-</main>
+  </header>
 
-<footer class="footer" id="about"><div class="wrap footer-inner"><div class="brand"><span class="brand-mark">⌁</span><span>Открой Кыргызстан<small>ПУТЕШЕСТВИЯ НАЧИНАЮТСЯ ЗДЕСЬ</small></span></div><p>© 2026 Открой Кыргызстан · Туристический гид</p><button class="admin-link" id="adminLogin">Вход администратора</button></div></footer>
 
-<!-- Детальная карточка -->
-<div class="backdrop hidden" id="detailModal"><section class="modal"><button class="close" data-close="detailModal">×</button><div id="detailContent"></div></section></div>
+  <!-- ================= ОСНОВНОЙ КОНТЕНТ ================= -->
 
-<!-- Админка -->
-<div class="backdrop hidden" id="adminModal"><section class="modal modal-large"><button class="close" data-close="adminModal">×</button><span class="eyebrow green">УПРАВЛЕНИЕ САЙТОМ</span><h2>Админ-панель</h2><p class="muted">Добавляй природные места и согласованные коммерческие компании. Изменения в этой демо-версии сохраняются в браузере.</p>
-  <div class="admin-toolbar"><div class="stats" id="stats"></div><button class="btn btn-green" id="addNew">＋ Добавить объект</button></div>
-  <div class="admin-list" id="adminList"></div>
-</section></div>
+  <main>
 
-<!-- Форма добавления/редактирования -->
-<div class="backdrop hidden" id="editModal"><section class="modal"><button class="close" data-close="editModal">×</button><span class="eyebrow green">КАРТОЧКА КАТАЛОГА</span><h2 id="formTitle">Добавить объект</h2>
-<form id="itemForm" class="form">
-  <input type="hidden" name="id">
-  <label>Тип объекта<select name="kind" required><option value="place">Достопримечательность / природное место</option><option value="business">Коммерческая компания / услуга</option></select></label>
-  <label>Название<input name="name" required placeholder="Например, Горнолыжный курорт Каракол"></label>
-  <label>Категория<select name="category" required><option>Горнолыжные курорты</option><option>Озёра и пляжи</option><option>Горы и ущелья</option><option>Каньоны и достопримечательности</option><option>Отели и гостевые дома</option><option>Базы отдыха</option><option>Экскурсии и гиды</option><option>Активный отдых</option><option>Рестораны и кафе</option><option>Транспорт и трансфер</option></select></label>
-  <label>Регион<select name="region" required><option>Бишкек</option><option>Чуйская область</option><option>Иссык-Кульская область</option><option>Нарынская область</option><option>Ошская область</option><option>Джалал-Абадская область</option><option>Таласская область</option><option>Баткенская область</option></select></label>
-  <label>Город / населённый пункт<input name="city" placeholder="Каракол"></label>
-  <label>Ссылка на фотографию<input name="image" type="url" placeholder="https://..."></label>
-  <label class="full">Описание<textarea name="description" rows="4" required placeholder="Полезная информация для туриста..."></textarea></label>
-  <label>Цена от (сом)<input name="price" type="number" min="0" placeholder="Необязательно"></label>
-  <label>WhatsApp / телефон<input name="phone" placeholder="+996..."></label>
-  <label class="full">Сайт / Instagram<input name="website" type="url" placeholder="https://..."></label>
-  <label class="check full"><input type="checkbox" name="premium"> Продвигать как рекомендуемый объект (Premium)</label>
-  <label class="check full"><input type="checkbox" name="verified"> Информация проверена / партнёрство согласовано</label>
-  <button class="btn btn-green full" type="submit">Сохранить карточку</button>
-</form></section></div>
+    <!-- Главный экран -->
+    <section class="hero">
 
-<div class="toast" id="toast"></div>
-<script src="./app.js"></script>
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content wrap">
+
+        <span class="eyebrow"
+              data-ru="ПУТЕШЕСТВУЙ ПО-КЫРГЫЗСКИ"
+              data-en="TRAVEL KYRGYZSTAN">
+          ПУТЕШЕСТВУЙ ПО-КЫРГЫЗСКИ
+        </span>
+
+        <h1>
+          <span data-ru="Открой" data-en="Discover">Открой</span>
+          <br>
+          <em data-ru="Кыргызстан" data-en="Kyrgyzstan">
+            Кыргызстан
+          </em>
+        </h1>
+
+        <p
+          data-ru="Горы, озёра, удивительные места и люди, которые помогут сделать путешествие незабываемым."
+          data-en="Mountains, lakes, amazing places and people who will make your journey unforgettable.">
+          Горы, озёра, удивительные места и люди, которые помогут сделать путешествие незабываемым.
+        </p>
+
+        <a class="btn btn-lime" href="#categories">
+          <span
+            data-ru="Выбрать направление"
+            data-en="Choose a destination">
+            Выбрать направление
+          </span>
+          <span>→</span>
+        </a>
+
+      </div>
+
+      <div class="hero-caption">
+        НЕБО БЛИЖЕ, ЧЕМ КАЖЕТСЯ · KYRGYZSTAN
+      </div>
+
+    </section>
+
+
+    <!-- ================= ПОИСК ================= -->
+
+    <section class="search-wrap wrap">
+
+      <div class="search-box">
+
+        <label>
+          <span data-ru="ЧТО ИЩЕМ?" data-en="WHAT ARE YOU LOOKING FOR?">
+            ЧТО ИЩЕМ?
+          </span>
+
+          <input
+            id="search"
+            type="search"
+            placeholder="Название места, курорта или услуги"
+            data-placeholder-ru="Название места, курорта или услуги"
+            data-placeholder-en="Place, resort or service name"
+          >
+        </label>
+
+        <label>
+          <span data-ru="КАТЕГОРИЯ" data-en="CATEGORY">
+            КАТЕГОРИЯ
+          </span>
+
+          <select id="filterCategory">
+            <option value=""
+                    data-ru="Все категории"
+                    data-en="All categories">
+              Все категории
+            </option>
+          </select>
+        </label>
+
+        <label>
+          <span data-ru="РЕГИОН" data-en="REGION">
+            РЕГИОН
+          </span>
+
+          <select id="filterRegion">
+            <option value=""
+                    data-ru="Весь Кыргызстан"
+                    data-en="All Kyrgyzstan">
+              Весь Кыргызстан
+            </option>
+          </select>
+        </label>
+
+        <button class="btn btn-green" id="searchButton">
+          <span data-ru="Найти →" data-en="Search →">Найти →</span>
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= КАТЕГОРИИ ================= -->
+
+    <section class="section wrap" id="categories">
+
+      <div class="section-title">
+
+        <div>
+          <span class="eyebrow green"
+                data-ru="ВЫБЕРИ СВОЁ ПРИКЛЮЧЕНИЕ"
+                data-en="CHOOSE YOUR ADVENTURE">
+            ВЫБЕРИ СВОЁ ПРИКЛЮЧЕНИЕ
+          </span>
+
+          <h2 data-ru="Куда отправимся?"
+              data-en="Where shall we go?">
+            Куда отправимся?
+          </h2>
+        </div>
+
+        <p
+          data-ru="От горнолыжных склонов до древних каньонов — собрали идеи для путешествий по всей стране."
+          data-en="From ski slopes to ancient canyons — discover travel ideas across the country.">
+          От горнолыжных склонов до древних каньонов — собрали идеи для путешествий по всей стране.
+        </p>
+
+      </div>
+
+      <!-- Категории создаются через app.js -->
+      <div class="category-grid" id="categoryGrid"></div>
+
+    </section>
+
+
+    <!-- ================= МЕСТА И КОМПАНИИ ================= -->
+
+    <section class="section section-soft" id="places">
+
+      <div class="wrap">
+
+        <div class="section-title">
+
+          <div>
+            <span class="eyebrow green"
+                  data-ru="ИССЛЕДУЙ СТРАНУ"
+                  data-en="EXPLORE THE COUNTRY">
+              ИССЛЕДУЙ СТРАНУ
+            </span>
+
+            <h2
+              data-ru="Интересные места<br>и проверенные партнёры"
+              data-en="Amazing places<br>and trusted partners">
+              Интересные места<br>и проверенные партнёры
+            </h2>
+          </div>
+
+          <p
+            data-ru="Природные достопримечательности, места для отдыха и компании, с которыми можно связаться напрямую."
+            data-en="Natural attractions, holiday destinations and businesses you can contact directly.">
+            Природные достопримечательности, места для отдыха и компании, с которыми можно связаться напрямую.
+          </p>
+
+        </div>
+
+
+        <!-- Быстрые фильтры -->
+        <div class="filters-row">
+
+          <div class="chips" id="quickFilters">
+
+            <button class="chip active" data-kind=""
+                    data-ru="Все" data-en="All">
+              Все
+            </button>
+
+            <button class="chip" data-kind="place"
+                    data-ru="Достопримечательности"
+                    data-en="Attractions">
+              Достопримечательности
+            </button>
+
+            <button class="chip" data-kind="business"
+                    data-ru="Компании и услуги"
+                    data-en="Businesses and services">
+              Компании и услуги
+            </button>
+
+            <button class="chip" data-kind="premium"
+                    data-ru="Рекомендуем"
+                    data-en="Recommended">
+              Рекомендуем
+            </button>
+
+          </div>
+
+          <span id="resultCount" class="muted"></span>
+
+        </div>
+
+
+        <!-- Карточки создаются через app.js -->
+        <div class="cards" id="cards"></div>
+
+        <div class="empty hidden" id="empty"
+             data-ru="Ничего не найдено. Попробуй изменить фильтры."
+             data-en="Nothing found. Try changing the filters.">
+          Ничего не найдено. Попробуй изменить фильтры.
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= КАРТА ================= -->
+
+    <section class="section map-section">
+
+      <div class="wrap map-layout">
+
+        <div>
+
+          <span class="eyebrow green"
+                data-ru="ПЛАНИРУЙ ПУТЕШЕСТВИЕ"
+                data-en="PLAN YOUR JOURNEY">
+            ПЛАНИРУЙ ПУТЕШЕСТВИЕ
+          </span>
+
+          <h2
+            data-ru="Кыргызстан<br>на карте"
+            data-en="Kyrgyzstan<br>on the map">
+            Кыргызстан<br>на карте
+          </h2>
+
+          <p
+            data-ru="Посмотри, где находятся интересные места страны, и составь собственный маршрут."
+            data-en="Explore where interesting places are located and plan your own route.">
+            Посмотри, где находятся интересные места страны, и составь собственный маршрут.
+          </p>
+
+          <a
+            class="text-link"
+            href="https://www.openstreetmap.org/#map=7/41.2/74.7"
+            target="_blank"
+            rel="noopener"
+            data-ru="Открыть большую карту ↗"
+            data-en="Open full map ↗">
+            Открыть большую карту ↗
+          </a>
+
+        </div>
+
+        <iframe
+          title="Карта Кыргызстана"
+          loading="lazy"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=69.2%2C39.2%2C80.3%2C43.3&layer=mapnik&marker=41.2%2C74.7">
+        </iframe>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ================= ПОДВАЛ ================= -->
+
+  <footer class="footer" id="about">
+
+    <div class="wrap footer-inner">
+
+      <div class="brand">
+        <span class="brand-mark">⌁</span>
+
+        <span>
+          Открой Кыргызстан
+          <small
+            data-ru="ПУТЕШЕСТВИЯ НАЧИНАЮТСЯ ЗДЕСЬ"
+            data-en="YOUR JOURNEY STARTS HERE">
+            ПУТЕШЕСТВИЯ НАЧИНАЮТСЯ ЗДЕСЬ
+          </small>
+        </span>
+      </div>
+
+      <p>© 2026 Открой Кыргызстан · Туристический гид</p>
+
+      <button class="admin-link" id="adminLogin"
+              data-ru="Вход администратора"
+              data-en="Administrator login">
+        Вход администратора
+      </button>
+
+    </div>
+
+  </footer>
+
+
+  <!-- ================= ДЕТАЛЬНАЯ КАРТОЧКА ================= -->
+
+  <div class="backdrop hidden" id="detailModal">
+
+    <section class="modal">
+
+      <button class="close" data-close="detailModal">×</button>
+
+      <div id="detailContent"></div>
+
+    </section>
+
+  </div>
+
+
+  <!-- ================= АДМИН-ПАНЕЛЬ ================= -->
+
+  <div class="backdrop hidden" id="adminModal">
+
+    <section class="modal modal-large">
+
+      <button class="close" data-close="adminModal">×</button>
+
+      <span class="eyebrow green"
+            data-ru="УПРАВЛЕНИЕ САЙТОМ"
+            data-en="WEBSITE MANAGEMENT">
+        УПРАВЛЕНИЕ САЙТОМ
+      </span>
+
+      <h2 data-ru="Админ-панель"
+          data-en="Admin panel">
+        Админ-панель
+      </h2>
+
+      <p class="muted"
+         data-ru="Добавляй природные места и согласованные коммерческие компании. Изменения в этой демо-версии сохраняются в браузере."
+         data-en="Add natural attractions and approved businesses. In this demo version, changes are saved in your browser.">
+        Добавляй природные места и согласованные коммерческие компании. Изменения в этой демо-версии сохраняются в браузере.
+      </p>
+
+      <div class="admin-toolbar">
+
+        <div class="stats" id="stats"></div>
+
+        <button class="btn btn-green" id="addNew">
+          ＋ <span data-ru="Добавить объект"
+                   data-en="Add an item">
+            Добавить объект
+          </span>
+        </button>
+
+      </div>
+
+      <div class="admin-list" id="adminList"></div>
+
+    </section>
+
+  </div>
+
+
+  <!-- ================= ФОРМА ДОБАВЛЕНИЯ ОБЪЕКТА ================= -->
+
+  <div class="backdrop hidden" id="editModal">
+
+    <section class="modal">
+
+      <button class="close" data-close="editModal">×</button>
+
+      <span class="eyebrow green"
+            data-ru="КАРТОЧКА КАТАЛОГА"
+            data-en="CATALOG ITEM">
+        КАРТОЧКА КАТАЛОГА
+      </span>
+
+      <h2 id="formTitle"
+          data-ru="Добавить объект"
+          data-en="Add an item">
+        Добавить объект
+      </h2>
+
+
+      <form id="itemForm" class="form">
+
+        <input type="hidden" name="id">
+
+
+        <label>
+          <span data-ru="Тип объекта" data-en="Item type">
+            Тип объекта
+          </span>
+
+          <select name="kind" required>
+            <option value="place"
+                    data-ru="Достопримечательность / природное место"
+                    data-en="Attraction / natural place">
+              Достопримечательность / природное место
+            </option>
+
+            <option value="business"
+                    data-ru="Коммерческая компания / услуга"
+                    data-en="Business / service">
+              Коммерческая компания / услуга
+            </option>
+          </select>
+        </label>
+
+
+        <label>
+          <span data-ru="Название" data-en="Name">Название</span>
+
+          <input
+            name="name"
+            required
+            placeholder="Например, Горнолыжный курорт Каракол"
+          >
+        </label>
+
+
+        <label>
+          <span data-ru="Категория" data-en="Category">Категория</span>
+
+          <select name="category" required>
+            <option>Горнолыжные курорты</option>
+            <option>Озёра и пляжи</option>
+            <option>Горы и ущелья</option>
+            <option>Каньоны и достопримечательности</option>
+            <option>Отели и гостевые дома</option>
+            <option>Базы отдыха</option>
+            <option>Экскурсии и гиды</option>
+            <option>Активный отдых</option>
+            <option>Рестораны и кафе</option>
+            <option>Транспорт и трансфер</option>
+          </select>
+        </label>
+
+
+        <label>
+          <span data-ru="Регион" data-en="Region">Регион</span>
+
+          <select name="region" required>
+            <option>Бишкек</option>
+            <option>Чуйская область</option>
+            <option>Иссык-Кульская область</option>
+            <option>Нарынская область</option>
+            <option>Ошская область</option>
+            <option>Джалал-Абадская область</option>
+            <option>Таласская область</option>
+            <option>Баткенская область</option>
+          </select>
+        </label>
+
+
+        <label>
+          <span data-ru="Город / населённый пункт"
+                data-en="City / settlement">
+            Город / населённый пункт
+          </span>
+
+          <input name="city" placeholder="Каракол">
+        </label>
+
+
+        <label>
+          <span data-ru="Ссылка на фотографию"
+                data-en="Photo URL">
+            Ссылка на фотографию
+          </span>
+
+          <input
+            name="image"
+            type="url"
+            placeholder="https://..."
+          >
+        </label>
+
+
+        <label class="full">
+          <span data-ru="Описание" data-en="Description">
+            Описание
+          </span>
+
+          <textarea
+            name="description"
+            rows="4"
+            required
+            placeholder="Полезная информация для туриста...">
+          </textarea>
+        </label>
+
+
+        <label>
+          <span data-ru="Цена от (сом)"
+                data-en="Price from (KGS)">
+            Цена от (сом)
+          </span>
+
+          <input
+            name="price"
+            type="number"
+            min="0"
+            placeholder="Необязательно"
+          >
+        </label>
+
+
+        <label>
+          <span data-ru="WhatsApp / телефон"
+                data-en="WhatsApp / phone">
+            WhatsApp / телефон
+          </span>
+
+          <input name="phone" placeholder="+996...">
+        </label>
+
+
+        <label class="full">
+          <span data-ru="Сайт / Instagram"
+                data-en="Website / Instagram">
+            Сайт / Instagram
+          </span>
+
+          <input
+            name="website"
+            type="url"
+            placeholder="https://..."
+          >
+        </label>
+
+
+        <label class="check full">
+          <input type="checkbox" name="premium">
+
+          <span
+            data-ru="Продвигать как рекомендуемый объект (Premium)"
+            data-en="Promote as a recommended item (Premium)">
+            Продвигать как рекомендуемый объект (Premium)
+          </span>
+        </label>
+
+
+        <label class="check full">
+          <input type="checkbox" name="verified">
+
+          <span
+            data-ru="Информация проверена / партнёрство согласовано"
+            data-en="Information verified / partnership approved">
+            Информация проверена / партнёрство согласовано
+          </span>
+        </label>
+
+
+        <button class="btn btn-green full" type="submit"
+                data-ru="Сохранить карточку"
+                data-en="Save item">
+          Сохранить карточку
+        </button>
+
+      </form>
+
+    </section>
+
+  </div>
+
+
+  <!-- Уведомления -->
+  <div class="toast" id="toast"></div>
+
+
+  <!--JAVASCRIP -->
+
+  <script src="./app.js"></script>
+
+  <!-- Переключение языка -->
+  <script>
+    const languageButtons = {
+      ru: document.getElementById("langRu"),
+      en: document.getElementById("langEn")
+    };
+
+    function setLanguage(language) {
+      document.documentElement.lang = language;
+
+      // Перевод всех элементов с data-ru и data-en
+      document.querySelectorAll("[data-ru][data-en]").forEach(element => {
+        const translation = element.dataset[language];
+
+        if (translation !== undefined) {
+          element.innerHTML = translation;
+        }
+      });
+
+      // Перевод placeholder у полей ввода
+      document.querySelectorAll("[data-placeholder-ru][data-placeholder-en]")
+        .forEach(element => {
+          element.placeholder = element.dataset[
+            "placeholder" + language.toUpperCase()
+          ];
+        });
+
+      // Активная кнопка языка
+      languageButtons.ru.classList.toggle("active", language === "ru");
+      languageButtons.en.classList.toggle("active", language === "en");
+
+      // Сохраняем выбранный язык
+      localStorage.setItem("siteLanguage", language);
+
+      // Сообщаем app.js о смене языка
+      window.siteLanguage = language;
+
+      window.dispatchEvent(
+        new CustomEvent("languagechange", {
+          detail: { language }
+        })
+      );
+    }
+
+    languageButtons.ru.addEventListener("click", () => {
+      setLanguage("ru");
+    });
+
+    languageButtons.en.addEventListener("click", () => {
+      setLanguage("en");
+    });
+
+    // При загрузке восстанавливаем выбранный язык
+    const savedLanguage = localStorage.getItem("siteLanguage") || "ru";
+
+    setLanguage(savedLanguage);
+  </script>
+
 </body>
 </html>
